@@ -585,9 +585,15 @@ Loading last update time...
 </div>
 
 <button onclick="verifyLastUpdatedTime()"
-style="display:block;
+style="
+display:block;
 margin:10px auto;
-padding:8px 16px;">
+padding:8px 16px;
+background:#E10600;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;">
 
 Verify Last Modified Time
 
@@ -753,15 +759,29 @@ document.getElementById(
 
 async function verifyLastUpdatedTime(){
 
-document.getElementById(
-'last-updated'
-).innerText='Verifying...';
+const box =
+document.getElementById("last-updated");
+
+box.innerHTML =
+"Verifying from GitHub...";
+
+try{
 
 await getLastUpdatedTime();
 
 alert(
-'Last modified time verified from GitHub API.'
+"Last modified time verified successfully."
 );
+
+}
+catch(error){
+
+box.innerHTML =
+"Verification failed.";
+
+console.error(error);
+
+}
 
 }
 
