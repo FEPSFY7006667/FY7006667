@@ -68,7 +68,7 @@ display:block;
 
 .track{
 position:absolute;
-top:0;
+top:-250px;   /* move track up */
 left:50%;
 transform:translateX(-50%);
 width:800px;
@@ -655,16 +655,16 @@ const scaleX =
 svgRect.width / 800;
 
 const scaleY =
-svgRect.height / 4100;
+svgRect.height / 3250;
 
 car.style.left =
-(svgRect.left + point.x * scaleX - car.offsetWidth / 2) + "px";
+(svgRect.left + point.x * scaleX) + "px";
 
 car.style.top =
-(svgRect.top + point.y * scaleY - car.offsetHeight / 2) + "px";
+(svgRect.top + point.y * scaleY) + "px";
 
 car.style.transform =
-`rotate(${angle - 90}deg)`;
+`translate(-50%, -50%) rotate(${angle}deg)`;
 
 });
 
