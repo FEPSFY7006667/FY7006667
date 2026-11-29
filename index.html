@@ -732,15 +732,45 @@ document.getElementById("description").innerHTML=
 
 /* Timestamp */
 
-async function verifyLastUpdatedTime(){
+async function getLastUpdatedTime(){
 
-const box =
-document.getElementById("last-updated");
+const username = "FEPSFY7006667";
+const repo = "FY7006667";
 
-box.innerHTML =
-"Verifying from GitHub...";
+const url =
+`https://api.github.com/repos/${username}/${repo}/commits`;
 
-await getLastUpdatedTime();
+try{
+
+const response = await fetch(url);
+
+if(!response.ok){
+throw new Error("GitHub API Error");
+}
+
+const commits = await response.json();
+
+if(commits.length > 0){
+
+const lastCommitDate =
+new Date(
+commits[0].commit.committer.date
+);
+
+document.getElementById(
+"last-updated"
+).innerHTML =
+"<strong>Last Modified Time:</strong> "
++ lastCommitDate.toLocaleString();
+
+}else{
+
+document.getElementById(
+"last-updated"
+).innerHTML =
+"No commits found.";
+
+}
 
 }
 catch(error){
