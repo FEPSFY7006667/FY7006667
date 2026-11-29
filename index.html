@@ -620,15 +620,24 @@ function moveCar() {
         document.documentElement.scrollHeight -
         window.innerHeight;
 
-   const progress =
+  const trackContainer =
+    document.querySelector(".track-container");
+
+const trackTop =
+    trackContainer.offsetTop;
+
+const trackHeight =
+    trackContainer.offsetHeight;
+
+const progress =
     Math.max(
         0,
         Math.min(
-            (window.scrollY - 200) / (maxScroll - 400),
+            (window.scrollY - trackTop) /
+            trackHeight,
             1
         )
     );
-
     const trackLength =
         track.getTotalLength();
 
