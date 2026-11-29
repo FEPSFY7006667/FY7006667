@@ -580,7 +580,7 @@ The First Law of Thermodynamics explains how the fuel’s chemical energy is con
 <p>Valvijet. (2025). <em> Turbulent jet ignition - valvijet. </em> [online] Available at: https://valvijet.com/en/turbulent-jet-ignition/ [Accessed 28 Nov. 2026].</p>  
 </div>
   
-<<div id="last-updated">
+<div id="last-updated">
 Loading last update time...
 </div>
 
@@ -616,74 +616,40 @@ document.getElementById("car");
 const trackLength =
 track.getTotalLength();
 
-window.addEventListener("scroll",()=>{
+window.addEventListener("scroll", () => {
 
 const maxScroll =
-document.body.scrollHeight -
+document.documentElement.scrollHeight -
 window.innerHeight;
 
 const progress =
-window.scrollY / maxScroll;
+Math.min(window.scrollY / maxScroll, 1);
 
-const currentPoint =
-track.getPointAtLength(
-trackLength * progress
-);
+const point =
+track.getPointAtLength(trackLength * progress);
 
 const nextPoint =
 track.getPointAtLength(
-Math.min(
-trackLength * progress + 20,
-trackLength
-)
+Math.min(trackLength * progress + 10, trackLength)
 );
 
 const angle =
 Math.atan2(
-nextPoint.y - currentPoint.y,
-nextPoint.x - currentPoint.x
+nextPoint.y - point.y,
+nextPoint.x - point.x
 ) * 180 / Math.PI;
 
-/* Position car directly on track centre */
+const svgRect =
+document.querySelector(".track").getBoundingClientRect();
 
-const trackRect =
-document.querySelector(".track")
-.getBoundingClientRect();
+car.style.left =
+(svgRect.left + point.x - car.offsetWidth / 2) + "px";
 
-const carWidth = car.offsetWidth;
-const carHeight = car.offsetHeight;;
-
-const carX =
-trackRect.left +
-currentPoint.x -
-(carWidth / 2);
-
-const carY =
-trackRect.top +
-currentPoint.y -
-(carHeight / 2);
-
-car.style.left = carX + "px";
-car.style.top = carY + "px";
+car.style.top =
+(svgRect.top + point.y - car.offsetHeight / 2) + "px";
 
 car.style.transform =
-`rotate(${angle - 90}deg)`;
-
-/* Reveal boxes */
-
-document
-.querySelectorAll(".infoBox")
-.forEach(box=>{
-
-const rect =
-box.getBoundingClientRect();
-
-if(rect.top <
-window.innerHeight * 0.85){
-
-box.classList.add("show");
-
-}
+`rotate(${angle + 90}deg)`;
 
 });
 
@@ -818,18 +784,20 @@ words.length;
 
 }
 
-window.onload=function(){
+window.onload = function(){
 
 getLastUpdatedTime();
 countWords();
-
-/* position car at start */
 
 window.dispatchEvent(
 new Event("scroll")
 );
 
 };
+
+window.dispatchEvent(
+new Event("scroll")
+);
 
 </script>
 
