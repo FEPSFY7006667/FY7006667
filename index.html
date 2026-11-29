@@ -340,8 +340,8 @@ Table of Contents
 
 <div class="track-container">
 
-<svg class="track" viewBox="0 0 800 4100">
-
+<svg class="track" viewBox="0 0 800 3250">
+    
 <path id="raceTrack"
 
 d="
@@ -636,7 +636,7 @@ track.getPointAtLength(trackLength * progress);
 
 const nextPoint =
 track.getPointAtLength(
-Math.min(trackLength * progress + 10, trackLength)
+Math.min(trackLength * progress + 20, trackLength)
 );
 
 const angle =
@@ -645,17 +645,26 @@ nextPoint.y - point.y,
 nextPoint.x - point.x
 ) * 180 / Math.PI;
 
+const svg =
+document.querySelector(".track");
+
 const svgRect =
-document.querySelector(".track").getBoundingClientRect();
+svg.getBoundingClientRect();
+
+const scaleX =
+svgRect.width / 800;
+
+const scaleY =
+svgRect.height / 4100;
 
 car.style.left =
-(svgRect.left + point.x - car.offsetWidth / 2) + "px";
+(svgRect.left + point.x * scaleX - car.offsetWidth / 2) + "px";
 
 car.style.top =
-(svgRect.top + point.y - car.offsetHeight / 2) + "px";
+(svgRect.top + point.y * scaleY - car.offsetHeight / 2) + "px";
 
 car.style.transform =
-`rotate(${angle + 90}deg)`;
+`rotate(${angle - 90}deg)`;
 
 });
 
