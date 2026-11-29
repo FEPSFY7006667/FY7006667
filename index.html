@@ -786,31 +786,10 @@ document.getElementById(
 
 }
 
-async function verifyLastUpdatedTime(){
+function verifyLastUpdatedTime(){
 
-const box =
-document.getElementById("last-updated");
-
-box.innerHTML =
-"Verifying from GitHub...";
-
-try{
-
-await getLastUpdatedTime();
-
-alert(
-"Last modified time verified successfully."
-);
-
-}
-catch(error){
-
-box.innerHTML =
-"Verification failed.";
-
-console.error(error);
-
-}
+    document.getElementById("last-updated").innerHTML =
+    "Button clicked!";
 
 }
 
