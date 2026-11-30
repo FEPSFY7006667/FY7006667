@@ -730,63 +730,57 @@ document.getElementById("description").innerHTML=
 
 }
 
+
 /* Timestamp */
 
-async function getLastUpdatedTime(){
+async function getLastUpdatedTime() {
 
-const username = "FEPSFY7006667";
-const repo = "FY7006667";
+    const username = "FEPSFY7006667";
+    const repo = "FY7006667";
 
-const url =
-`https://api.github.com/repos/FEPSFY7006667/FY7006667/commits`;
+    const url =
+    `https://api.github.com/repos/${username}/${repo}/commits`;
 
-try{
+    try {
 
-const response = await fetch(url);
+        const response = await fetch(url);
 
-if(!response.ok){
-throw new Error("GitHub API Error");
-}
+        if (!response.ok) {
+            throw new Error("GitHub API Error");
+        }
 
-const commits = await response.json();
+        const commits = await response.json();
 
-if(commits.length > 0){
+        if (commits.length > 0) {
 
-const lastCommitDate =
-new Date(
-commits[0].commit.committer.date
-);
+            const lastCommitDate =
+            new Date(commits[0].commit.committer.date);
 
-document.getElementById(
-"last-updated"
-).innerHTML =
-"<strong>Last Modified Time:</strong> "
-+ lastCommitDate.toLocaleString();
+            document.getElementById("last-updated").innerHTML =
+            "<strong>Last Modified Time:</strong> " +
+            lastCommitDate.toLocaleString();
 
-}else{
+        }
+        else {
 
-document.getElementById(
-"last-updated"
-).innerHTML =
-"No commits found.";
+            document.getElementById("last-updated").innerHTML =
+            "No commits found.";
 
-}
+        }
 
-}
-catch(error){
+    }
+    catch(error) {
 
-console.error(error);
+        document.getElementById("last-updated").innerHTML =
+        "Error fetching update time.";
 
-document.getElementById(
-"last-updated"
-).innerHTML =
-"Error fetching update time.";
+        console.error(error);
+
+    }
 
 }
 
-}
-
-async function verifyLastUpdatedTime(){
+async function verifyLastUpdatedTime() {
 
     document.getElementById("last-updated").innerHTML =
     "Loading latest update time...";
