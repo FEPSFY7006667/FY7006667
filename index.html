@@ -743,38 +743,50 @@ async function getLastUpdatedTime() {
 
     try {
 
-        const response = await fetch(url);
+        const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+                'Accept': 'application/vnd.github.v3+json',
+            }
+        });
 
         if (!response.ok) {
-            throw new Error("GitHub API Error");
+            throw new Error(
+                `Error fetching data: ${response.status}`
+            );
         }
 
         const commits = await response.json();
 
-        if (commits.length > 0) {
+        if (commits && commits.length > 0) {
 
             const lastCommitDate =
-            new Date(commits[0].commit.committer.date);
+            new Date(
+                commits[0].commit.committer.date
+            );
 
-            document.getElementById("last-updated").innerHTML =
-            "<strong>Last Modified Time:</strong> " +
-            lastCommitDate.toLocaleString();
+            document.getElementById(
+                'last-updated'
+            ).innerText =
+            `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+
+        } else {
+
+            document.getElementById(
+                'last-updated'
+            ).innerText =
+            'No commits found in the repository.';
 
         }
-        else {
 
-            document.getElementById("last-updated").innerHTML =
-            "No commits found.";
-
-        }
-
-    }
-    catch(error) {
-
-        document.getElementById("last-updated").innerHTML =
-        "Error fetching update time.";
+    } catch (error) {
 
         console.error(error);
+
+        document.getElementById(
+            'last-updated'
+        ).innerText =
+        'Error fetching update time.';
 
     }
 
@@ -782,8 +794,10 @@ async function getLastUpdatedTime() {
 
 async function verifyLastUpdatedTime() {
 
-    document.getElementById("last-updated").innerHTML =
-    "Loading latest update time...";
+    document.getElementById(
+        'last-updated'
+    ).innerText =
+    'Verifying...';
 
     await getLastUpdatedTime();
 
