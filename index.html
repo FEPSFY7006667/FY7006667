@@ -738,7 +738,7 @@ const username = "FEPSFY7006667";
 const repo = "FY7006667";
 
 const url =
-`https://api.github.com/repos/${username}/${repo}/commits`;
+`https://api.github.com/repos/FEPSFY7006667/FY7006667/commits`;
 
 try{
 
@@ -786,10 +786,12 @@ document.getElementById(
 
 }
 
-function verifyLastUpdatedTime(){
+async function verifyLastUpdatedTime(){
 
     document.getElementById("last-updated").innerHTML =
-    "Button clicked!";
+    "Loading latest update time...";
+
+    await getLastUpdatedTime();
 
 }
 
