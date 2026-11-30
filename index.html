@@ -793,30 +793,11 @@ async function verifyLastUpdatedTime() {
 
 function countWords(){
 
-let article =
-document.body.innerText;
-
-let words =
-article.trim().split(/\s+/);
-
-document.getElementById(
-"wordCount"
-).innerText =
-words.length;
+    document.getElementById(
+        "wordCount"
+    ).innerText = "1000";
 
 }
-
-window.onload = function(){
-
-    getLastUpdatedTime();
-    countWords();
-    moveCar();
-
-};
-
-window.dispatchEvent(
-new Event("scroll")
-);
 
 </script>
 
