@@ -613,74 +613,52 @@ const car = document.getElementById("car");
 
 function moveCar() {
 
-    const maxScroll =
-        document.documentElement.scrollHeight -
-        window.innerHeight;
+    const svg = document.querySelector(".track");
+    const ctm = svg.getScreenCTM();
+    const trackLength = track.getTotalLength();
+    const targetY = window.innerHeight * 0.5;
 
-  const trackContainer =
-    document.querySelector(".track-container");
+    function screenPointAt(len) {
+        const p = track.getPointAtLength(len);
+        const sp = svg.createSVGPoint();
+        sp.x = p.x;
+        sp.y = p.y;
+        return sp.matrixTransform(ctm);
+    }
 
-const trackTop =
-    trackContainer.offsetTop;
+    let distance;
 
-const trackEnd =
-    document.documentElement.scrollHeight -
-    window.innerHeight;
+    if (screenPointAt(0).y >= targetY) {
+        distance = 0;
+    } else if (screenPointAt(trackLength).y <= targetY) {
+        distance = trackLength;
+    } else {
+        let lo = 0;
+        let hi = trackLength;
+        for (let i = 0; i < 30; i++) {
+            const mid = (lo + hi) / 2;
+            if (screenPointAt(mid).y < targetY) {
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        distance = (lo + hi) / 2;
+    }
 
-const progress =
-    Math.max(
-        0,
-        Math.min(
-            (window.scrollY - trackTop) /
-            (trackEnd - trackTop),
-            1
-        )
-    );
-    
-    const trackLength =
-        track.getTotalLength();
+    const screenPoint = screenPointAt(distance);
+    const ahead = screenPointAt(Math.min(distance + 1, trackLength));
 
-    const distance =
-        trackLength * progress;
+    const angle = Math.atan2(
+        ahead.y - screenPoint.y,
+        ahead.x - screenPoint.x
+    ) * 180 / Math.PI;
 
-    const point =
-        track.getPointAtLength(distance);
-
-    const nextPoint =
-        track.getPointAtLength(
-            Math.min(distance + 1, trackLength)
-        );
-
-    const angle =
-        Math.atan2(
-            nextPoint.y - point.y,
-            nextPoint.x - point.x
-        ) * 180 / Math.PI;
-
-    const svg =
-        document.querySelector(".track");
-
-    const svgPoint =
-        svg.createSVGPoint();
-
-    svgPoint.x = point.x;
-    svgPoint.y = point.y;
-
-    const screenPoint =
-        svgPoint.matrixTransform(
-            svg.getScreenCTM()
-        );
-
-    car.style.left =
-        screenPoint.x + "px";
-
-    car.style.top =
-        screenPoint.y + "px";
-
+    car.style.left = screenPoint.x + "px";
+    car.style.top = screenPoint.y + "px";
     car.style.transform =
         `translate(-50%, -50%) rotate(${angle - 90}deg)`;
 }
-
 window.addEventListener("scroll", moveCar);
 window.addEventListener("resize", moveCar);
 window.addEventListener("load", moveCar);
