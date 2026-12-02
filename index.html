@@ -755,17 +755,34 @@ async function verifyLastUpdatedTime() {
 
 function countWords(){
 
-let article =
-document.body.innerText;
+    // Only the essay sections are counted (no references, title, contents, buttons)
+    const ids = [
+        "abstract", "introduction", "engine", "firstlaw", "secondlaw",
+        "ers", "energyrecovery", "prechamber", "conclusion"
+    ];
 
-let words =
-article.trim().split(/\s+/);
+    let total = 0;
 
-document.getElementById(
-"wordCount"
-).innerText =
-words.length;
+    ids.forEach(function(id){
 
+        const box = document.getElementById(id);
+        if(!box) return;
+
+        const clone = box.cloneNode(true);
+
+        // Remove things that aren't essay text
+        clone.querySelectorAll("h2, button, #description").forEach(function(el){
+            el.remove();
+        });
+
+        const text = clone.textContent.trim();
+
+        if(text.length > 0){
+            total += text.split(/\s+/).length;
+        }
+    });
+
+    document.getElementById("wordCount").innerText = total;
 }
 
 window.onload = function(){
