@@ -73,7 +73,7 @@ transform:translateX(-50%);
 width:800px;
 height:4600px;
 }
-
+    
 .track-path{
 fill:none;
 stroke:#555;
@@ -100,6 +100,7 @@ background:none;
 filter:none;
 will-change:left, top, transform;
 }
+  
 
 .infoBox{
 position:absolute;
@@ -179,7 +180,7 @@ left:80px;
 top:3480px;
 right:80px;
 }
-
+ 
 #references{
 position:absolute;
 top:4050px;
@@ -188,12 +189,12 @@ transform:translateX(-50%);
 width:1200px;
 max-width:90%;
 }
-
+  
 #references p{
     margin-bottom:15px;
     line-height:1.5;
 }
-
+  
 .engineButtons{
 text-align:center;
 margin-top:15px;
@@ -255,7 +256,7 @@ z-index:10;
 text-align:center;
 margin-top:20px;
 }
-
+    
 .banner{
 width:100%;
 height:auto;
@@ -271,7 +272,7 @@ display:block;
 <img src="WebBanner2026.png"
 alt="Banner"
 class="banner">
-
+    
 <h1 align="center">
 <b>ENG0018 Computer Laboratory 2026/27</b>
 </h1>
@@ -325,7 +326,7 @@ Table of Contents
 <tr>
 <td><a href="#ers">Energy Recovery Systems</a></td>
 </tr>
-
+  
 <tr>
 <td><a href="#energyrecovery">Energy Recovery Systems (ERS)</a></td>
 </tr>
@@ -333,7 +334,7 @@ Table of Contents
 <tr>
 <td><a href="#prechamber">Pre-Chamber Jet Combustion</a></td>
 </tr>
-
+  
 <tr>
 <td><a href="#conclusion">Conclusion</a></td>
 </tr>
@@ -348,6 +349,24 @@ Table of Contents
 
 </table>
 
+<div id="last-updated">
+Loading last update time...
+</div>
+
+<button id="verifyBtn" onclick="verifyLastUpdatedTime()">
+Verify Last Modified Time
+</button>
+
+<div class="wordCountBox">
+
+<h2>Word Count</h2>
+
+<p>
+<span id="wordCount">0</span>
+</p>
+
+</div>
+
 <br><br>
 
 <img src="f1car.png" id="car" alt="Formula One Car">
@@ -355,7 +374,7 @@ Table of Contents
 <div class="track-container">
 
 <svg class="track" viewBox="0 0 800 3250">
-
+    
 <path id="raceTrack"
 
 d="
@@ -369,7 +388,7 @@ C150 1850 150 2200 400 2200
 C650 2200 650 2550 400 2550
 C150 2550 150 2900 400 2900
 C650 2900 650 3250 400 3250"
-
+    
 class="track-path"/>
 
 <path
@@ -385,7 +404,7 @@ C150 1850 150 2200 400 2200
 C650 2200 650 2550 400 2550
 C150 2550 150 2900 400 2900
 C650 2900 650 3250 400 3250"
-
+  
 class="track-line"/>
 
 </svg>
@@ -430,7 +449,6 @@ Figure 1: Components of a modern Formula One hybrid power unit (<a href="#evans2
 
 <p>
 The turbocharged V6 hybrid power unit, shown in Figure 1, is where a petrol engine is combined with electrical energy recovery systems (<a href="#zhao2025">Zhao, 2025</a>).
-</p>
 
 <div class="engineButtons">
 
@@ -470,16 +488,12 @@ Click a component above to reveal information.
 
 <p>
 The first law of thermodynamics states energy is conserved, it can change form but cannot be created nor destroyed (<a href="#zohuri2018">Zohuri, 2018</a>). In F1 engines, the fuel’s chemical energy is released during combustion and converted into thermal energy, pressure energy, mechanical work and waste heat. The useful energy is transferred to the crankshaft, which drives the wheels (<a href="#honda2022">Honda, no date b</a>).
-Maximum fuel flow means the engine cannot burn more fuel to increase speed. Therefore, useful energy transferred to the crankshaft and rear wheels must be optimised to maximise speed by prioritising thermal efficiency.
-This is expressed as:
-</p>
-
+Maximum fuel flow means the engine cannot burn more fuel to increase speed. Therefore, useful energy transferred to the crankshaft and rear wheels must be optimised to maximise speed by prioritising thermal efficiency. 
+This is expressed as: 
 <p style="text-align:center;font-size:22px;">
 η<sub>thermal</sub> =
 W<sub>useful</sub> / E<sub>fuel</sub>
 </p>
-
-<p>
 Therefore, increasing useful energy output increases thermal efficiency. This is done by reducing energy losses through improved combustion and recovering exhaust energy. Mechanical work is used to overcome aerodynamic drag and rolling resistance. Therefore, increased efficiency in converting fuel energy into work allows greater acceleration, straight-line speed and less fuel usage.
 </p>
 
@@ -490,7 +504,7 @@ Therefore, increasing useful energy output increases thermal efficiency. This is
 <h2>Second Law of Thermodynamics</h2>
 
 <p>
-The second law of thermodynamics suggests an engine cannot convert all its heat into useful work because entropy, a system’s randomised state of energy, always increases (<a href="#thinka2026">thinka, 2026</a>). Therefore, some energy released during combustion leaves through the exhaust meaning engineers must reduce losses and recover wasted energy. This recovered energy can be used as additional power increasing efficiency and speed.
+The second law of thermodynamics suggests an engine cannot convert all its heat into useful work because entropy, a system’s randomised state of energy, always increases (<a href="#thinka2026">thinka, 2026</a>). Therefore, some energy released during combustion leaves through the exhaust meaning engineers must reduce losses and recover wasted energy. This recovered energy can be used as additional power increasing efficiency and speed. 
 </p>
 
 </div>
@@ -500,8 +514,8 @@ The second law of thermodynamics suggests an engine cannot convert all its heat 
 <h2>Energy Recovery Systems</h2>
 
 <p>
-The MGU-K, used during breaking, is an electric motor with permanent magnets mechanically connected to the crankshaft. It captures kinetic energy, converting it into electrical energy. During acceleration this energy is converted into mechanical energy to supply the drivetrain. The MGU-H is a permanent magnet AC electric motor mechanically connected to the turbocharger, where exhaust gas entropy ('thermal energy remaining in the exhaust gas as a function of its temperature, expansion and mass flow rate') (<a href="#stepien2025">Stepien, 2025</a>). It rotates the turbine during the energy recovery phase, converting rotational energy from exhaust gases into electrical energy. This operates continuously to maintain engine efficiency.
-The Battery and Control Electronics system manages energy flow between MGU-H and MGU-K. A lithium-ion battery stores recovered energy from breaking and exhaust gases, then releases 120kW during acceleration improving thermal efficiency.
+The MGU-K, used during breaking, is an electric motor with permanent magnets mechanically connected to the crankshaft. It captures kinetic energy, converting it into electrical energy. During acceleration this energy is converted into mechanical energy to supply the drivetrain. The MGU-H is a permanent magnet AC electric motor mechanically connected to the turbocharger, where exhaust gas entropy ('thermal energy remaining in the exhaust gas as a function of its temperature, expansion and mass flow rate') (<a href="#stepien2025">Stepien, 2025</a>). It rotates the turbine during the energy recovery phase, converting rotational energy from exhaust gases into electrical energy. This operates continuously to maintain engine efficiency. 
+The Battery and Control Electronics system manages energy flow between MGU-H and MGU-K. A lithium-ion battery stores recovered energy from breaking and exhaust gases, then releases 120kW during acceleration improving thermal efficiency. 
 Turbocharged engines use vacuum pulsation control and the Miller cycle, which cool the intake air through adiabatic expansion, reducing knock. The Miller cycle causes the delay of intake valve closure which separates the expansion ratio from the compression ratio. This helps reduce combustion knock whilst maintaining high expansion/compression ratios causing greater gas expansion and thermal efficiency (<a href="#stepien2025">Stepien, 2025</a>).
 </p>
 
@@ -526,7 +540,7 @@ alt="KERS Diagram"
 style="width:100%; border-radius:8px;">
 
 <p style="font-size:14px;">
-Figure 2: Kinetic Energy Recovery System used in Formula One (<a href="#diagram">Formula 1 car energy recovery system diagram, no date </a>).
+Figure 2: Kinetic Energy Recovery System used in Formula One (<a href="#diagram">Formula 1 car energy recovery system diagram, no date </a>). 
 </p>
 
 </div>
@@ -550,12 +564,13 @@ Figure 3: Illustration of pre-chamber jet combustion used in modern Formula One 
 <h2>Pre-Chamber Jet Combustion</h2>
 
 <p>
-This system, shown in Figure 3, has a pre-chamber containing an air-fuel mixture around the spark plug (<a href="#honda2022">Honda, no date b</a>). During ignition, combustion products pass small nozzles into the main chamber, producing high energy flames which ignite lean air-fuel mixtures causing faster combustion and higher compression ratios. This improves thermal efficiency by reducing waste heat and producing useful energy output. Higher compression ratios, (a measure for how much the air-fuel mixture is compressed before ignition), increase the temperature and pressure of the air-fuel mixture before ignition, enabling greater energy extraction during expansion resulting in greater cylinder pressure, force on the piston and higher engine power (<a href="#sae2016">SAE Media Group, 2016</a>). However, higher compression ratios lead to combustion knock, where the mixture temperature is too high causing self-ignition and power loss.
-Rapid flame prorogation increases cylinder pressure, causing increased force on the piston and higher mechanical power. Therefore, this technology improves the conversion of chemical energy into mechanical energy while reducing energy loss (<a href="#purdue">Propulsion and Energy Lab - Purdue University, no date </a>).
+This system, shown in Figure 3, has a pre-chamber containing an air-fuel mixture around the spark plug (<a href="#honda2022">Honda, no date b</a>). During ignition, combustion products pass small nozzles into the main chamber, producing high energy flames which ignite lean air-fuel mixtures causing faster combustion and higher compression ratios. This improves thermal efficiency by reducing waste heat and producing useful energy output. Higher compression ratios, (a measure for how much the air-fuel mixture is compressed before ignition), increase the temperature and pressure of the air-fuel mixture before ignition, enabling greater energy extraction during expansion resulting in greater cylinder pressure, force on the piston and higher engine power (<a href="#sae2016">SAE Media Group, 2016</a>). However, higher compression ratios lead to combustion knock, where the mixture temperature is too high causing self-ignition and power loss. 
+Rapid flame prorogation increases cylinder pressure, causing increased force on the piston and higher mechanical power. Therefore, this technology improves the conversion of chemical energy into mechanical energy while reducing energy loss (<a href="#purdue">Propulsion and Energy Lab - Purdue University, no date </a>). 
+
 </p>
 
 </div>
-
+  
 <div class="infoBox" id="conclusion">
 
 <h2>Conclusion</h2>
@@ -566,7 +581,6 @@ The First Law of Thermodynamics explains how the fuel’s chemical energy is con
 
 </div>
 
-<!-- Presentation is now its own box (it used to be nested inside References) -->
 <div class="infoBox" id="presentation">
 
 <h2>Conference Presentation</h2>
@@ -601,7 +615,7 @@ Your browser does not support the video tag.
 
 <p id="honda2015">Honda (no date a) <em>Evolution of hybrid technologies (MGU-H, MGU-K) – 2015 to 2022</em>. Available at:
 <a href="https://global.honda/en/tech/motorsports/Formula-1/Powertrain_MGU-H_MGU-K/" target="_blank" rel="noopener noreferrer">https://global.honda/en/tech/motorsports/Formula-1/Powertrain_MGU-H_MGU-K/</a>
-(Accessed: 24 October 2026).</p>
+(Accessed: 24 October 2026).</p>    
 
 <p id="honda2022">Honda (no date b) <em>Evolution of technologies boasting the ultimate combustion efficiency – 2015 to 2022</em>. Available at:
 <a href="https://global.honda/en/tech/motorsports/Formula-1/Powertrain_Combustion_Efficiency/" target="_blank" rel="noopener noreferrer">https://global.honda/en/tech/motorsports/Formula-1/Powertrain_Combustion_Efficiency/</a>
@@ -643,28 +657,10 @@ Your browser does not support the video tag.
 <a href="https://www.sciencedirect.com/topics/chemistry/first-law-of-thermodynamics/" target="_blank" rel="noopener noreferrer">https://www.sciencedirect.com/topics/chemistry/first-law-of-thermodynamics</a>
 (Accessed: 8 December 2026).</p>
 
-</div> <!-- end references -->
+</div>
 
 </div> <!-- end track-container -->
-
-<div id="last-updated">
-Loading last update time...
-</div>
-
-<button id="verifyBtn" onclick="verifyLastUpdatedTime()">
-Verify Last Modified Time
-</button>
-
-<div class="wordCountBox">
-
-<h2>Word Count</h2>
-
-<p>
-<span id="wordCount">0</span>
-</p>
-
-</div>
-
+  
 <script>
 
 /* Car Animation */
@@ -766,7 +762,7 @@ document.getElementById("description").innerHTML=
 
 }
 
-/* Timestamp */
+  /* Timestamp */
 
 async function getLastUpdatedTime() {
 
