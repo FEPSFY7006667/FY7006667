@@ -60,9 +60,9 @@ display:block;
 }
 
 .track-container{
-position:relative;
-height:5800px;
-background:#F5F0E6;
+ position:relative;
+ height:5400px;
+ background:#F5F0E6;
 }
 
 .track{
@@ -73,7 +73,7 @@ transform:translateX(-50%);
 width:800px;
 height:4600px;
 }
-    
+ 
 .track-path{
 fill:none;
 stroke:#555;
@@ -100,7 +100,7 @@ background:none;
 filter:none;
 will-change:left, top, transform;
 }
-  
+ 
 
 .infoBox{
 position:absolute;
@@ -176,25 +176,20 @@ top:3250px;
 left:80px;
 }
 
-#presentation{
-top:3250px;
-right:80px;
-}
- 
 #references{
-position:absolute;
-top:3900px;
-left:50%;
-transform:translateX(-50%);
-width:1200px;
-max-width:90%;
+ position:absolute;
+ top:3700px;
+ left:50%;
+ transform:translateX(-50%);
+ width:1200px;
+ max-width:90%;
 }
-  
+ 
 #references p{
-    margin-bottom:15px;
-    line-height:1.5;
+ margin-bottom:15px;
+ line-height:1.5;
 }
-  
+ 
 .engineButtons{
 text-align:center;
 margin-top:15px;
@@ -256,7 +251,7 @@ z-index:10;
 text-align:center;
 margin-top:20px;
 }
-    
+ 
 .banner{
 width:100%;
 height:auto;
@@ -272,7 +267,7 @@ display:block;
 <img src="WebBanner2026.png"
 alt="Banner"
 class="banner">
-    
+ 
 <h1 align="center">
 <b>ENG0018 Computer Laboratory 2026/27</b>
 </h1>
@@ -304,47 +299,43 @@ Table of Contents
 </tr>
 
 <tr>
-<td><a href="#abstract">Abstract</a></td>
+<td>Abstract</td>
 </tr>
 
 <tr>
-<td><a href="#introduction">Introduction</a></td>
+<td>Introduction</td>
 </tr>
 
 <tr>
-<td><a href="#engine">Explore the F1 Power Unit</a></td>
+<td>Explore the F1 Power Unit</td>
 </tr>
 
 <tr>
-<td><a href="#firstlaw">First Law of Thermodynamics</a></td>
+<td>First Law of Thermodynamics</td>
 </tr>
 
 <tr>
-<td><a href="#secondlaw">Second Law of Thermodynamics</a></td>
+<td>Second Law of Thermodynamics</td>
 </tr>
 
 <tr>
-<td><a href="#ers">Energy Recovery Systems</a></td>
+<td>Energy Recovery Systems</td>
 </tr>
-  
+ 
 <tr>
-<td><a href="#energyrecovery">Energy Recovery Systems (ERS)</a></td>
-</tr>
-
-<tr>
-<td><a href="#prechamber">Pre-Chamber Jet Combustion</a></td>
-</tr>
-  
-<tr>
-<td><a href="#conclusion">Conclusion</a></td>
+<td>Energy Recovery Systems (ERS)</td>
 </tr>
 
 <tr>
-<td><a href="#presentation">Conference Presentation</a></td>
+<td>Pre-Chamber Jet Combustion</td>
+</tr>
+ 
+<tr>
+<td>Conclusion</td>
 </tr>
 
 <tr>
-<td><a href="#references">References</a></td>
+<td>References</td>
 </tr>
 
 </table>
@@ -356,7 +347,7 @@ Table of Contents
 <div class="track-container">
 
 <svg class="track" viewBox="0 0 800 3250">
-    
+ 
 <path id="raceTrack"
 
 d="
@@ -370,7 +361,7 @@ C150 1850 150 2200 400 2200
 C650 2200 650 2550 400 2550
 C150 2550 150 2900 400 2900
 C650 2900 650 3250 400 3250"
-    
+ 
 class="track-path"/>
 
 <path
@@ -386,7 +377,7 @@ C150 1850 150 2200 400 2200
 C650 2200 650 2550 400 2550
 C150 2550 150 2900 400 2900
 C650 2900 650 3250 400 3250"
-  
+ 
 class="track-line"/>
 
 </svg>
@@ -396,7 +387,7 @@ class="track-line"/>
 <h2>Abstract</h2>
 
 <p>
-This essay explores how thermodynamic principles and systems are utilised in Formula One power units to enhance vehicle speed. FIA regulations prohibit teams from increasing vehicle performance from just burning more fuel as fuel flow was restricted to 100kg/h. Therefore, engineers must maximise the conversion of chemical energy to useful mechanical work. The first law of thermodynamics presents the engine as a system that converts energy, while the second law of thermodynamics explains why waste heat is unavoidable and encourages heat recovery. This essay examines how high compression ratios, lean combustion, pre-chamber jet ignition, MGU-H and MGU-K energy recovery systems increase thermal efficiency. It considers 2026 regulations, which remove the MGU-H, increase MGU-K power to 350kW and require sustainable fuel usage. These technologies utilise thermodynamic principles to achieve thermal efficiency, resulting in greater acceleration, straight line speed and faster lap times from the same amount of fuel (<a href="#honda2015">Honda, no date a</a>).
+This essay explores how thermodynamic principles and systems are utilised in Formula One power units to enhance vehicle speed. FIA regulations prohibit teams from increasing vehicle performance from just burning more fuel as fuel flow was restricted to 100kg/h. Therefore, engineers must maximise the conversion of chemical energy to useful mechanical work. The first law of thermodynamics presents the engine as a system that converts energy, while the second law of thermodynamics explains why waste heat is unavoidable and encourages heat recovery. This essay examines how high compression ratios, lean combustion, pre-chamber jet ignition, MGU-H and MGU-K energy recovery systems increase thermal efficiency. It considers 2026 regulations, which remove the MGU-H, increase MGU-K power to 350kW and require sustainable fuel usage. These technologies utilise thermodynamic principles to achieve thermal efficiency, resulting in greater acceleration, straight line speed and faster lap times from the same amount of fuel (Honda, no date a).
 </p>
 
 </div>
@@ -406,7 +397,7 @@ This essay explores how thermodynamic principles and systems are utilised in For
 <h2>Introduction</h2>
 
 <p>
-Thermodynamics is the study of the movement of heat in macroscopic objects (<a href="#devriendt2021">Devriendt, 2021</a>) and is imperative when considering how to enhance speed in F1 vehicles. F1 cars can achieve high speeds due to high thermal efficiency of the power units, meaning a limited quantity of fuel energy converts into useful mechanical work whilst limiting waste heat. To be environmentally conscious, a maximum fuel flow was set, prompting engineers to enhance thermal efficiency. F1 engines achieve thermal efficiency by applying laws of thermodynamics, optimising combustion and recovering waste heat (<a href="#menon2026">Menon, 2026</a>).
+Thermodynamics is the study of the movement of heat in macroscopic objects (Devriendt, 2021) and is imperative when considering how to enhance speed in F1 vehicles. F1 cars can achieve high speeds due to high thermal efficiency of the power units, meaning a limited quantity of fuel energy converts into useful mechanical work whilst limiting waste heat. To be environmentally conscious, a maximum fuel flow was set, prompting engineers to enhance thermal efficiency. F1 engines achieve thermal efficiency by applying laws of thermodynamics, optimising combustion and recovering waste heat (Menon, 2026).
 </p>
 
 </div>
@@ -420,7 +411,7 @@ alt="F1 Power Unit"
 style="width:100%; border-radius:8px;">
 
 <p style="font-size:14px;">
-Figure 1: Components of a modern Formula One hybrid power unit (<a href="#evans2025">Evans, 2025</a>).
+Figure 1: Components of a modern Formula One hybrid power unit (Evans, 2025).
 </p>
 
 </div>
@@ -430,7 +421,7 @@ Figure 1: Components of a modern Formula One hybrid power unit (<a href="#evans2
 <h2>Explore the F1 Power Unit</h2>
 
 <p>
-The turbocharged V6 hybrid power unit, shown in Figure 1, is where a petrol engine is combined with electrical energy recovery systems (<a href="#zhao2025">Zhao, 2025</a>).
+The turbocharged V6 hybrid power unit, shown in Figure 1, is where a petrol engine is combined with electrical energy recovery systems (Zhao, 2025).
 
 <div class="engineButtons">
 
@@ -469,7 +460,7 @@ Click a component above to reveal information.
 <h2>First Law of Thermodynamics</h2>
 
 <p>
-The first law of thermodynamics states energy is conserved, it can change form but cannot be created nor destroyed (<a href="#zohuri2018">Zohuri, 2018</a>). In F1 engines, the fuel’s chemical energy is released during combustion and converted into thermal energy, pressure energy, mechanical work and waste heat. The useful energy is transferred to the crankshaft, which drives the wheels (<a href="#honda2022">Honda, no date b</a>).
+The first law of thermodynamics states energy is conserved, it can change form but cannot be created nor destroyed (Zohuri, 2018). In F1 engines, the fuel’s chemical energy is released during combustion and converted into thermal energy, pressure energy, mechanical work and waste heat. The useful energy is transferred to the crankshaft, which drives the wheels (Honda, no date b).
 Maximum fuel flow means the engine cannot burn more fuel to increase speed. Therefore, useful energy transferred to the crankshaft and rear wheels must be optimised to maximise speed by prioritising thermal efficiency. 
 This is expressed as: 
 <p style="text-align:center;font-size:22px;">
@@ -486,7 +477,7 @@ Therefore, increasing useful energy output increases thermal efficiency. This is
 <h2>Second Law of Thermodynamics</h2>
 
 <p>
-The second law of thermodynamics suggests an engine cannot convert all its heat into useful work because entropy, a system’s randomised state of energy, always increases (<a href="#thinka2026">thinka, 2026</a>). Therefore, some energy released during combustion leaves through the exhaust meaning engineers must reduce losses and recover wasted energy. This recovered energy can be used as additional power increasing efficiency and speed. 
+The second law of thermodynamics suggests an engine cannot convert all its heat into useful work because entropy, a system’s randomised state of energy, always increases (thinka, 2026). Therefore, some energy released during combustion leaves through the exhaust meaning engineers must reduce losses and recover wasted energy. This recovered energy can be used as additional power increasing efficiency and speed. 
 </p>
 
 </div>
@@ -496,9 +487,9 @@ The second law of thermodynamics suggests an engine cannot convert all its heat 
 <h2>Energy Recovery Systems</h2>
 
 <p>
-The MGU-K, used during breaking, is an electric motor with permanent magnets mechanically connected to the crankshaft. It captures kinetic energy, converting it into electrical energy. During acceleration this energy is converted into mechanical energy to supply the drivetrain. The MGU-H is a permanent magnet AC electric motor mechanically connected to the turbocharger, where exhaust gas entropy ('thermal energy remaining in the exhaust gas as a function of its temperature, expansion and mass flow rate') (<a href="#stepien2025">Stepien, 2025</a>). It rotates the turbine during the energy recovery phase, converting rotational energy from exhaust gases into electrical energy. This operates continuously to maintain engine efficiency. 
+The MGU-K, used during breaking, is an electric motor with permanent magnets mechanically connected to the crankshaft. It captures kinetic energy, converting it into electrical energy. During acceleration this energy is converted into mechanical energy to supply the drivetrain. The MGU-H is a permanent magnet AC electric motor mechanically connected to the turbocharger, where exhaust gas entropy ('thermal energy remaining in the exhaust gas as a function of its temperature, expansion and mass flow rate') (Stepien, 2025). It rotates the turbine during the energy recovery phase, converting rotational energy from exhaust gases into electrical energy. This operates continuously to maintain engine efficiency. 
 The Battery and Control Electronics system manages energy flow between MGU-H and MGU-K. A lithium-ion battery stores recovered energy from breaking and exhaust gases, then releases 120kW during acceleration improving thermal efficiency. 
-Turbocharged engines use vacuum pulsation control and the Miller cycle, which cool the intake air through adiabatic expansion, reducing knock. The Miller cycle causes the delay of intake valve closure which separates the expansion ratio from the compression ratio. This helps reduce combustion knock whilst maintaining high expansion/compression ratios causing greater gas expansion and thermal efficiency (<a href="#stepien2025">Stepien, 2025</a>).
+Turbocharged engines use vacuum pulsation control and the Miller cycle, which cool the intake air through adiabatic expansion, reducing knock. The Miller cycle causes the delay of intake valve closure which separates the expansion ratio from the compression ratio. This helps reduce combustion knock whilst maintaining high expansion/compression ratios causing greater gas expansion and thermal efficiency (Stepien, 2025).
 </p>
 
 </div>
@@ -508,7 +499,7 @@ Turbocharged engines use vacuum pulsation control and the Miller cycle, which co
 <h2>Kinetic Energy Recovery Systems (KERS)</h2>
 
 <p>
-KERS, shown in Figure 2, stores energy from breaking and converts it into electrical energy causing temporary power increases. During breaking, kinetic energy is lost as thermal energy in the brake discs. However, with KERS, kinetic energy is converted into electrical energy, which is stored and released during acceleration, increasing efficiency (<a href="#stepien2025">Stepien, 2025</a>).
+KERS, shown in Figure 2, stores energy from breaking and converts it into electrical energy causing temporary power increases. During breaking, kinetic energy is lost as thermal energy in the brake discs. However, with KERS, kinetic energy is converted into electrical energy, which is stored and released during acceleration, increasing efficiency (Stepien, 2025).
 </p>
 
 </div>
@@ -522,7 +513,7 @@ alt="KERS Diagram"
 style="width:100%; border-radius:8px;">
 
 <p style="font-size:14px;">
-Figure 2: Kinetic Energy Recovery System used in Formula One (<a href="#diagram">Formula 1 car energy recovery system diagram, no date </a>). 
+Figure 2: Kinetic Energy Recovery System used in Formula One (Formula 1 car energy recovery system diagram, no date ). 
 </p>
 
 </div>
@@ -536,7 +527,7 @@ alt="Pre-Chamber Jet Combustion"
 style="width:100%; border-radius:8px;">
 
 <p style="font-size:14px;">
-Figure 3: Illustration of pre-chamber jet combustion used in modern Formula One engines (<a href="#valvijet2025">Valvijet, 2025</a>).
+Figure 3: Illustration of pre-chamber jet combustion used in modern Formula One engines (Valvijet, 2025).
 </p>
 
 </div>
@@ -546,13 +537,13 @@ Figure 3: Illustration of pre-chamber jet combustion used in modern Formula One 
 <h2>Pre-Chamber Jet Combustion</h2>
 
 <p>
-This system, shown in Figure 3, has a pre-chamber containing an air-fuel mixture around the spark plug (<a href="#honda2022">Honda, no date b</a>). During ignition, combustion products pass small nozzles into the main chamber, producing high energy flames which ignite lean air-fuel mixtures causing faster combustion and higher compression ratios. This improves thermal efficiency by reducing waste heat and producing useful energy output. Higher compression ratios, (a measure for how much the air-fuel mixture is compressed before ignition), increase the temperature and pressure of the air-fuel mixture before ignition, enabling greater energy extraction during expansion resulting in greater cylinder pressure, force on the piston and higher engine power (<a href="#sae2016">SAE Media Group, 2016</a>). However, higher compression ratios lead to combustion knock, where the mixture temperature is too high causing self-ignition and power loss. 
-Rapid flame prorogation increases cylinder pressure, causing increased force on the piston and higher mechanical power. Therefore, this technology improves the conversion of chemical energy into mechanical energy while reducing energy loss (<a href="#purdue">Propulsion and Energy Lab - Purdue University, no date </a>). 
+This system, shown in Figure 3, has a pre-chamber containing an air-fuel mixture around the spark plug (Honda, no date b). During ignition, combustion products pass small nozzles into the main chamber, producing high energy flames which ignite lean air-fuel mixtures causing faster combustion and higher compression ratios. This improves thermal efficiency by reducing waste heat and producing useful energy output. Higher compression ratios, (a measure for how much the air-fuel mixture is compressed before ignition), increase the temperature and pressure of the air-fuel mixture before ignition, enabling greater energy extraction during expansion resulting in greater cylinder pressure, force on the piston and higher engine power (SAE Media Group, 2016). However, higher compression ratios lead to combustion knock, where the mixture temperature is too high causing self-ignition and power loss. 
+Rapid flame prorogation increases cylinder pressure, causing increased force on the piston and higher mechanical power. Therefore, this technology improves the conversion of chemical energy into mechanical energy while reducing energy loss (Propulsion and Energy Lab - Purdue University, no date ). 
 
 </p>
 
 </div>
-  
+ 
 <div class="infoBox" id="conclusion">
 
 <h2>Conclusion</h2>
@@ -565,85 +556,67 @@ The First Law of Thermodynamics explains how the fuel’s chemical energy is con
 
 <div class="infoBox" id="references">
 
-
-<div class="infoBox" id="presentation">
-
-<h2>Conference Presentation</h2>
-
-<p>
-The recorded presentation summarises how thermodynamic principles and systems are
-used in Formula One engines to optimise speed.
-</p>
-
-<video width="100%" controls>
-<source src="F1Presentation.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video>
-
-</div>
-
-    
 <h2>References</h2>
 
 <p id="devriendt2021">Devriendt, J. (2021) <em>Basics of thermodynamics</em>. Available at:
-<a href="https://www.physics.ox.ac.uk/system/files/file_attachments/basic_thermo.pdf" target="_blank" rel="noopener noreferrer">https://www.physics.ox.ac.uk/system/files/file_attachments/basic_thermo.pdf</a>
+https://www.physics.ox.ac.uk/system/files/file_attachments/basic_thermo.pdf
 (Accessed: 24 October 2026).</p>
 
 <p id="evans2025">Evans, P. (2025) ‘F1’s beating heart: Your guide to the 2025 power unit’, <em>DIVEBOMB Motorsport</em>, 10 February. Available at:
-<a href="https://www.dive-bomb.com/article/f1-s-beating-heart-your-guide-to-the-2025-power-unit" target="_blank" rel="noopener noreferrer">https://www.dive-bomb.com/article/f1-s-beating-heart-your-guide-to-the-2025-power-unit</a>
+https://www.dive-bomb.com/article/f1-s-beating-heart-your-guide-to-the-2025-power-unit
 (Accessed: 27 November 2026).</p>
 
 <p id="diagram"><em>Formula 1 car energy recovery system diagram</em> (no date) [Diagram]. Available at:
-<a href="https://gr8autotech.wordpress.com/wp-content/uploads/2013/06/f1-kers.jpg" target="_blank" rel="noopener noreferrer">https://gr8autotech.wordpress.com/wp-content/uploads/2013/06/f1-kers.jpg</a>
+https://gr8autotech.wordpress.com/wp-content/uploads/2013/06/f1-kers.jpg
 (Accessed: 24 October 2026).</p>
 
 <p id="honda2015">Honda (no date a) <em>Evolution of hybrid technologies (MGU-H, MGU-K) – 2015 to 2022</em>. Available at:
-<a href="https://global.honda/en/tech/motorsports/Formula-1/Powertrain_MGU-H_MGU-K/" target="_blank" rel="noopener noreferrer">https://global.honda/en/tech/motorsports/Formula-1/Powertrain_MGU-H_MGU-K/</a>
-(Accessed: 24 October 2026).</p>    
+https://global.honda/en/tech/motorsports/Formula-1/Powertrain_MGU-H_MGU-K/
+(Accessed: 24 October 2026).</p> 
 
 <p id="honda2022">Honda (no date b) <em>Evolution of technologies boasting the ultimate combustion efficiency – 2015 to 2022</em>. Available at:
-<a href="https://global.honda/en/tech/motorsports/Formula-1/Powertrain_Combustion_Efficiency/" target="_blank" rel="noopener noreferrer">https://global.honda/en/tech/motorsports/Formula-1/Powertrain_Combustion_Efficiency/</a>
+https://global.honda/en/tech/motorsports/Formula-1/Powertrain_Combustion_Efficiency/
 (Accessed: 24 October 2026).</p>
 
 <p id="menon2026">Menon, K. (2026) ‘Why F1 engines have better thermal efficiency than regular car engines’, <em>Jalopnik</em>, 19 April. Available at:
-<a href="https://www.jalopnik.com/2147096/f1-vs-car-engines-thermal-efficiency/" target="_blank" rel="noopener noreferrer">https://www.jalopnik.com/2147096/f1-vs-car-engines-thermal-efficiency/</a>
+https://www.jalopnik.com/2147096/f1-vs-car-engines-thermal-efficiency/
 (Accessed: 24 October 2026).</p>
 
 <p id="purdue">Propulsion and Energy Lab, Purdue University (no date) <em>Prechamber jet ignition for internal combustion engines</em>. Available at:
-<a href="https://engineering.purdue.edu/PEL/research/ignition" target="_blank" rel="noopener noreferrer">https://engineering.purdue.edu/PEL/research/ignition</a>
+https://engineering.purdue.edu/PEL/research/ignition
 (Accessed: 24 October 2026).</p>
 
 <p id="sae2016">SAE Media Group (2016) ‘Pushing the ICE forward, gradually’, <em>Mobility Engineering Technology</em>. Available at:
-<a href="https://www.mobilityengineeringtech.com/component/content/article/51557-pushing-the-ice-forward-gradually" target="_blank" rel="noopener noreferrer">https://www.mobilityengineeringtech.com/component/content/article/51557-pushing-the-ice-forward-gradually</a>
+https://www.mobilityengineeringtech.com/component/content/article/51557-pushing-the-ice-forward-gradually
 (Accessed: 24 October 2026).</p>
 
 <p id="stepien2025">Stepien, Z. (2025) ‘The pro-ecological evolution of powertrains and fuels in Formula 1’, <em>Energies</em>, 18(22), 6013. Available at:
-<a href="https://doi.org" target="_blank" rel="noopener noreferrer">https://doi.org</a>
+https://doi.org
 (Accessed: 24 October 2026).</p>
 
 <p id="thinka2026">thinka (2026) <em>Second law, engines and reversed heat engines: Physics 7408 (AQA A level)</em>. Available at:
-<a href="https://www.thinka.ai/en-US/AQA-A-Level/Physics-7408/Second-law-engines-and-reversed-heat-engines" target="_blank" rel="noopener noreferrer">https://www.thinka.ai/en-US/AQA-A-Level/Physics-7408/Second-law-engines-and-reversed-heat-engines</a>
+https://www.thinka.ai/en-US/AQA-A-Level/Physics-7408/Second-law-engines-and-reversed-heat-engines
 (Accessed: 24 October 2026).</p>
 
 <p id="ucs2015">Union of Concerned Scientists (2015) <em>Series vs parallel vs series/parallel drivetrains</em>. Available at:
-<a href="https://www.ucs.org/resources/all-about-drivetrains" target="_blank" rel="noopener noreferrer">https://www.ucs.org/resources/all-about-drivetrains</a>
+https://www.ucs.org/resources/all-about-drivetrains
 (Accessed: 24 October 2026).</p>
 
 <p id="valvijet2025">Valvijet (2025) <em>Turbulent jet ignition</em>. Available at:
-<a href="https://valvijet.com/en/turbulent-jet-ignition/" target="_blank" rel="noopener noreferrer">https://valvijet.com/en/turbulent-jet-ignition/</a>
+https://valvijet.com/en/turbulent-jet-ignition/
 (Accessed: 28 November 2026).</p>
 
 <p id="zhao2025">Zhao, Z. (2025) ‘Enhancements of thermal efficiency for F1 race: Assembly of pre-chamber ignition and energy recovery system’, <em>IET Conference Proceedings</em>, pp. 206–210. Available at:
-<a href="https://ieeexplore.ieee.org/document/10853329" target="_blank" rel="noopener noreferrer">https://ieeexplore.ieee.org/document/10853329</a>
+https://ieeexplore.ieee.org/document/10853329
 (Accessed: 24 October 2026).</p>
 
 <p id="zohuri2018">Zohuri, B. (2018) ‘First law of thermodynamics’, <em>ScienceDirect Topics</em>. Available at:
-<a href="https://www.sciencedirect.com/topics/chemistry/first-law-of-thermodynamics/" target="_blank" rel="noopener noreferrer">https://www.sciencedirect.com/topics/chemistry/first-law-of-thermodynamics</a>
+https://www.sciencedirect.com/topics/chemistry/first-law-of-thermodynamics
 (Accessed: 8 December 2026).</p>
 
 
 </div>
-  
+ 
 <div id="last-updated">
 Loading last update time...
 </div>
@@ -671,51 +644,51 @@ const car = document.getElementById("car");
 
 function moveCar() {
 
-    const svg = document.querySelector(".track");
-    const ctm = svg.getScreenCTM();
-    const trackLength = track.getTotalLength();
-    const targetY = window.innerHeight * 0.5;
+ const svg = document.querySelector(".track");
+ const ctm = svg.getScreenCTM();
+ const trackLength = track.getTotalLength();
+ const targetY = window.innerHeight * 0.5;
 
-    function screenPointAt(len) {
-        const p = track.getPointAtLength(len);
-        const sp = svg.createSVGPoint();
-        sp.x = p.x;
-        sp.y = p.y;
-        return sp.matrixTransform(ctm);
-    }
+ function screenPointAt(len) {
+ const p = track.getPointAtLength(len);
+ const sp = svg.createSVGPoint();
+ sp.x = p.x;
+ sp.y = p.y;
+ return sp.matrixTransform(ctm);
+ }
 
-    let distance;
+ let distance;
 
-    if (screenPointAt(0).y >= targetY) {
-        distance = 0;
-    } else if (screenPointAt(trackLength).y <= targetY) {
-        distance = trackLength;
-    } else {
-        let lo = 0;
-        let hi = trackLength;
-        for (let i = 0; i < 30; i++) {
-            const mid = (lo + hi) / 2;
-            if (screenPointAt(mid).y < targetY) {
-                lo = mid;
-            } else {
-                hi = mid;
-            }
-        }
-        distance = (lo + hi) / 2;
-    }
+ if (screenPointAt(0).y >= targetY) {
+ distance = 0;
+ } else if (screenPointAt(trackLength).y <= targetY) {
+ distance = trackLength;
+ } else {
+ let lo = 0;
+ let hi = trackLength;
+ for (let i = 0; i < 30; i++) {
+ const mid = (lo + hi) / 2;
+ if (screenPointAt(mid).y < targetY) {
+ lo = mid;
+ } else {
+ hi = mid;
+ }
+ }
+ distance = (lo + hi) / 2;
+ }
 
-    const screenPoint = screenPointAt(distance);
-    const ahead = screenPointAt(Math.min(distance + 1, trackLength));
+ const screenPoint = screenPointAt(distance);
+ const ahead = screenPointAt(Math.min(distance + 1, trackLength));
 
-    const angle = Math.atan2(
-        ahead.y - screenPoint.y,
-        ahead.x - screenPoint.x
-    ) * 180 / Math.PI;
+ const angle = Math.atan2(
+ ahead.y - screenPoint.y,
+ ahead.x - screenPoint.x
+ ) * 180 / Math.PI;
 
-    car.style.left = screenPoint.x + "px";
-    car.style.top = screenPoint.y + "px";
-    car.style.transform =
-        `translate(-50%, -50%) rotate(${angle - 90}deg)`;
+ car.style.left = screenPoint.x + "px";
+ car.style.top = screenPoint.y + "px";
+ car.style.transform =
+ \translate(-50%, -50%) rotate(${angle - 90}deg)\;
 }
 window.addEventListener("scroll", moveCar);
 window.addEventListener("resize", moveCar);
@@ -763,92 +736,92 @@ document.getElementById("description").innerHTML=
 
 }
 
-  /* Timestamp */
+ /* Timestamp */
 
 async function getLastUpdatedTime() {
 
-    const username = "FEPSFY7006667";
-    const repo = "FY7006667";
-    const url = `https://api.github.com/repos/${username}/${repo}/commits?per_page=1`;
+ const username = "FEPSFY7006667";
+ const repo = "FY7006667";
+ const url = \https://api.github.com/repos/${username}/${repo}/commits?per_page=1\;
 
-    try {
-        const response = await fetch(url, {
-            method: 'GET',
-            headers: { 'Accept': 'application/vnd.github.v3+json' }
-        });
+ try {
+ const response = await fetch(url, {
+ method: 'GET',
+ headers: { 'Accept': 'application/vnd.github.v3+json' }
+ });
 
-        if (!response.ok) {
-            throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
-        }
+ if (!response.ok) {
+ throw new Error(\Error fetching data: ${response.status} - ${response.statusText});
+ }
 
-        const commits = await response.json();
+ const commits = await response.json();
 
-        if (commits && commits.length > 0) {
-            const lastCommitDate = new Date(commits[0].commit.committer.date);
-            document.getElementById('last-updated').innerText =
-                `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-            return true;
-        } else {
-            document.getElementById('last-updated').innerText =
-                'No commits found in the repository.';
-            return false;
-        }
+ if (commits && commits.length > 0) {
+ const lastCommitDate = new Date(commits[0].commit.committer.date);
+ document.getElementById('last-updated').innerText =
+ \Last Modified Time: ${lastCommitDate.toLocaleString()}\;
+ return true;
+ } else {
+ document.getElementById('last-updated').innerText =
+ 'No commits found in the repository.';
+ return false;
+ }
 
-    } catch (error) {
-        console.error('Error fetching the last updated time:', error);
-        document.getElementById('last-updated').innerText =
-            'Error fetching update time. Please check the repository details.';
-        return false;
-    }
+ } catch (error) {
+ console.error('Error fetching the last updated time:', error);
+ document.getElementById('last-updated').innerText =
+ 'Error fetching update time. Please check the repository details.';
+ return false;
+ }
 }
 
 async function verifyLastUpdatedTime() {
-    document.getElementById('last-updated').innerText = 'Verifying...';
-    const ok = await getLastUpdatedTime();
-    alert(ok
-        ? "Last modified time has been successfully verified from GitHub API."
-        : "Could not verify the last modified time. Check the console and repository details.");
+ document.getElementById('last-updated').innerText = 'Verifying...';
+ const ok = await getLastUpdatedTime();
+ alert(ok
+ ? "Last modified time has been successfully verified from GitHub API."
+ : "Could not verify the last modified time. Check the console and repository details.");
 }
 
 /* Word Count */
 
 function countWords(){
 
-    // Only the essay sections are counted (no references, title, contents, buttons)
-    const ids = [
-        "abstract", "introduction", "engine", "firstlaw", "secondlaw",
-        "ers", "energyrecovery", "prechamber", "conclusion"
-    ];
+ // Only the essay sections are counted (no references, title, contents, buttons)
+ const ids = [
+ "abstract", "introduction", "engine", "firstlaw", "secondlaw",
+ "ers", "energyrecovery", "prechamber", "conclusion"
+ ];
 
-    let total = 0;
+ let total = 0;
 
-    ids.forEach(function(id){
+ ids.forEach(function(id){
 
-        const box = document.getElementById(id);
-        if(!box) return;
+ const box = document.getElementById(id);
+ if(!box) return;
 
-        const clone = box.cloneNode(true);
+ const clone = box.cloneNode(true);
 
-        // Remove things that aren't essay text
-        clone.querySelectorAll("h2, button, #description").forEach(function(el){
-            el.remove();
-        });
+ // Remove things that aren't essay text
+ clone.querySelectorAll("h2, button, #description").forEach(function(el){
+ el.remove();
+ });
 
-        const text = clone.textContent.trim();
+ const text = clone.textContent.trim();
 
-        if(text.length > 0){
-            total += text.split(/\s+/).length;
-        }
-    });
+ if(text.length > 0){
+ total += text.split(/\s+/).length;
+ }
+ });
 
-    document.getElementById("wordCount").innerText = total;
+ document.getElementById("wordCount").innerText = total;
 }
 
 window.onload = function(){
 
-    getLastUpdatedTime();
-    countWords();
-    moveCar();
+ getLastUpdatedTime();
+ countWords();
+ moveCar();
 
 };
 
